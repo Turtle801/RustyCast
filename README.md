@@ -1,12 +1,10 @@
 # RustyCast
 
-Diffuse l’écran de ton PC ou lance un média depuis Android sur une TV ou un projecteur HDMI. Un ordinateur Linux branché à l’écran reçoit le contenu. La télécommande et la diffusion fonctionnent sur le réseau local, sans compte RustyCast.
-
-<img src="docs/windows.png" width="330" alt="Fenêtre Windows avec le choix de l’écran, de la résolution et de la fréquence">
+Diffuse l’écran de ton PC ou lance un média depuis Android sur une TV, un moniteur ou un vidéoprojecteur HDMI. Un ordinateur Linux branché à l’écran reçoit le contenu. La télécommande et la diffusion fonctionnent sur le réseau local, sans compte RustyCast.
 
 ## Installation rapide avec curl
 
-Sur un **récepteur dédié Debian 13**, vérifie d’abord la compatibilité sans modifier la machine. Il faut Bash et curl. Le script détecte AMD64 ou ARM64 et contrôle le SHA-256 du paquet de la [dernière version](https://github.com/Turtle801/RustyCast/releases/latest). Si le paquet correspondant manque, il s’arrête.
+Sur une machine dédiée sous **Debian 13** ou **Raspberry Pi OS Lite 64 bits Trixie**, vérifie d’abord la compatibilité sans modifier la machine. Il faut Bash et curl. Le script détecte AMD64 ou ARM64 et contrôle le SHA-256 du paquet de la [dernière version](https://github.com/Turtle801/RustyCast/releases/latest). Si le paquet correspondant manque, il s’arrête.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh | bash -s -- --check
@@ -18,7 +16,7 @@ Dans un **terminal root**, lance l’installation uniquement sur une machine lib
 curl -fsSL https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh | bash -s -- --install
 ```
 
-[Lire le script](install.sh) · [Télécharger le client Windows](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast-Setup.exe) · [Télécharger l’APK](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast.apk)
+[Voir le script curl](https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh) · [Télécharger le client Windows](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast-Setup.exe) · [Télécharger l’APK](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast.apk)
 
 ## Que peut-on faire ?
 
@@ -38,7 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh
 
 Ces valeurs sont des recommandations. Le récepteur nécessite systemd, une sortie audio ALSA et un affichage DRM/KMS utilisable sans bureau. Le partage d’écran utilise le décodage H.264 logiciel et nécessite un plan vidéo compatible YUYV. Une prise HDMI seule ne garantit pas la compatibilité. Prévoir de la place pour les médias temporaires. Les systèmes 32 bits et le Pi Zero ne sont pas ciblés.
 
-**Pour un Raspberry Pi**, vérifie que `uname -m` affiche `aarch64`. Utilise uniquement le fichier arm64 s’il est disponible dans la release, ou [compile-le sur la machine](docs/Publication.md). La version amd64 ne fonctionne pas sur Pi. Les tests sur carte réelle restent à faire.
+**Pour un Raspberry Pi**, vérifie que `uname -m` affiche `aarch64`. Utilise le [paquet ARM64 expérimental](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast-Linux-arm64.sh) ou [compile-le sur la machine](docs/Publication.md). La version amd64 ne fonctionne pas sur Pi. Les tests sur carte réelle restent à faire.
 
 **Pour envoyer le contenu**, prévois Windows 10 récent ou 11 x64 avec DirectX 11, capture Windows et encodeur H.264 matériel Media Foundation. La télécommande fonctionne à partir d’Android 8. Le partage audio des applications demande Android 10 ou plus et l’autorisation de capture. Certaines applications bloquent la capture. L’accès facultatif aux notifications permet de récupérer des informations musicales.
 
@@ -70,6 +68,8 @@ Sur le téléphone, ouvre **RustyCast.apk** depuis la release. Sélectionne le r
 
 ### 3. Image et stabilité
 
+<img src="docs/windows.png" width="330" alt="Fenêtre Windows avec le choix de l’écran, de la résolution et de la fréquence">
+
 Choisis **Résolution** et **Fréquence** avant de diffuser. Survole les options pour lire les conseils. Le client mémorise le choix.
 
 | Image | Fréquence | Vidéo maximale | Quand la choisir |
@@ -83,13 +83,13 @@ Ajoute environ 1,54 Mbit/s pour le son stéréo PCM à 48 kHz, plus les en-tête
 
 ### 4. Envoyer le son du PC
 
-Pour séparer le projecteur des haut-parleurs et d’Epson, installe [VB-CABLE depuis VB-Audio](https://vb-audio.com/Cable/) selon les instructions de l’éditeur. Le pilote est optionnel et distribué séparément.
+Pour envoyer le son au récepteur HDMI tout en gardant tes autres sorties audio disponibles, installe [VB-CABLE depuis VB-Audio](https://vb-audio.com/Cable/) selon les instructions de l’éditeur. Le pilote est optionnel et distribué séparément.
 
-1. Dans **Paramètres → Système → Son → Sortie**, ouvre les propriétés de **CABLE Input** de VB-Audio. Laisse les périphériques **16ch**, **CABLE Output** et **Epson** intacts.
+1. Dans **Paramètres → Système → Son → Sortie**, ouvre les propriétés de **CABLE Input** de VB-Audio. Choisis la sortie stéréo et laisse les autres périphériques inchangés.
 2. Renomme cette sortie **RustyCast Output Audio**. Le client reconnaît aussi son nom d’origine.
 3. Lance le partage d’écran et sélectionne cette sortie dans Windows ou dans le mélangeur de l’application à diffuser. Pour écouter localement, sélectionne à nouveau ton casque ou tes haut-parleurs.
 
-**Si le PC devient silencieux après l’installation**, vérifie la sortie par défaut. Le câble virtuel ne fait entendre le son sur le projecteur que pendant la diffusion. Sans sortie dédiée, RustyCast copie la sortie par défaut.
+**Si le PC devient silencieux après l’installation**, vérifie la sortie par défaut. Le câble virtuel transmet le son au récepteur uniquement pendant la diffusion. Sans sortie dédiée, RustyCast copie la sortie par défaut.
 
 ## Réseau et confidentialité
 
