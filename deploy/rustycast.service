@@ -1,0 +1,23 @@
+[Unit]
+Description=RustyCast, récepteur vidéo
+After=network.target sound.target
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+ConditionPathExists=/etc/rustycast.toml
+
+[Service]
+User=rustycast
+SupplementaryGroups=video audio render
+ExecStart=/usr/local/lib/rustycast/rustycastd /etc/rustycast.toml
+StateDirectory=rustycast
+RuntimeDirectory=rustycast
+Environment=HOME=/var/lib/rustycast
+UMask=0077
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

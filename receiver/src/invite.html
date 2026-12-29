@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RustyCast : ajoute ta musique</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:34rem;padding:1.75rem 1.25rem 3rem;background:#12141a;color:#f7f6f2;font:1.0625rem/1.5 system-ui,sans-serif}
+h1{margin:0 0 .25rem;font-size:1.75rem;line-height:1.2;font-weight:650}
+h2{margin:2.25rem 0 .5rem;font-size:1rem;font-weight:500;color:#a9b0bd}
+p{margin:0;color:#a9b0bd}
+form{margin-top:1.5rem;display:grid;gap:.4rem}
+label{color:#a9b0bd;font-size:.95rem}
+input{width:100%;margin-bottom:.7rem;padding:.9rem 1rem;border:1px solid #565d6c;border-radius:12px;background:#1c1f27;color:inherit;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #ffc85c;outline-offset:2px}
+button{min-height:3.5rem;border:0;border-radius:16px;background:#ffc85c;color:#12141a;font:inherit;font-weight:650}
+button:disabled{opacity:.55}
+#info{min-height:1.6rem;margin-top:.6rem;color:#ffc85c}
+ol{margin:0;padding:0;list-style:none}
+li{padding:.7rem 0;border-bottom:1px solid #2a2e39;overflow-wrap:anywhere}
+small{display:block;color:#a9b0bd;font-size:.875rem}
+#now{color:#f7f6f2;font-size:1.15rem;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>Ajoute ta musique</h1>
+<p>Dans YouTube, touche Partager puis Copier le lien, et colle-le ici.</p>
+<form>
+<label for="lien">Lien YouTube</label>
+<input id="lien" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" required>
+<label for="nom">Ton prénom (facultatif)</label>
+<input id="nom" autocomplete="given-name" maxlength="30">
+<button>Ajouter à la liste</button>
+</form>
+<p id="info" role="status"></p>
+<h2>En ce moment</h2>
+<p id="now">…</p>
+<h2 id="titre-file">À suivre</h2>
+<ol id="file" aria-labelledby="titre-file"></ol>
+</main>
+<script>
+const $ = i => document.getElementById(i), api = '/api' + location.pathname, form = document.forms[0], button = form.querySelector('button');
+try { $('nom').value = localStorage.nom || '' } catch {}
+function row(title, by) {
+  const li = document.createElement('li');
+  li.textContent = title;
+  if (by) { const s = document.createElement('small'); s.textContent = 'Ajoutée par ' + by; li.append(s) }
+  return li;
+}
+async function refresh() {
+  try {
+    const r = await fetch(api), d = await r.json();
+    if (!r.ok) { $('info').textContent = d.error.message; button.disabled = true; return }
+    button.disabled = false;
+    $('now').textContent = d.current || 'Rien pour le moment';
+    $('file').replaceChildren(...(d.queue.length ? d.queue.map(q => row(q.title, q.by)) : [row('La liste est vide. À toi de lancer !')]));
+  } catch { $('info').textContent = 'Connexion perdue. Vérifie que tu es sur le bon Wi-Fi.' }
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  button.disabled = true; $('info').textContent = 'Ajout en cours…';
+  try {
+    try { localStorage.nom = $('nom').value } catch {}
+    const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: $('lien').value, name: $('nom').value }) }), d = await r.json();
+    $('info').textContent = r.ok ? (d.waiting ? `« ${d.title} » est ajoutée, numéro ${d.waiting} dans la liste.` : `« ${d.title} » démarre.`) : d.error.message;
+    if (r.ok) $('lien').value = '';
+  } catch { $('info').textContent = 'Connexion perdue. Réessaie.' }
+  button.disabled = false; refresh();
+});
+refresh(); setInterval(() => document.hidden || refresh(), 5000);
+</script>
+</html>

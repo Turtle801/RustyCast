@@ -1,0 +1,9 @@
+# Réglages de RustyCast. Après modification : systemctl restart rustycast
+name = "RustyCast"
+max_height = 1080         # 720 si l'image saccade
+max_fps = 30              # au-dessus du 720p ; les vidéos en 60 i/s passent en 720p
+light_after_secs = 600    # écran éteint après 10 min sans rien
+paused_after_secs = 1800  # ou 30 min en pause
+deep_after_secs = 1800    # vraie veille après 30 min
+# Sortie ALSA détectée pendant l’installation. Voir aplay -L.
+deep_sleep = false        # à activer quand le réveil par le réseau est vérifié

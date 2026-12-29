@@ -1,0 +1,22 @@
+[package]
+name = "rustycastd"
+version = "0.7.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+axum = { version = "0.8.9", features = ["ws"] }
+futures-util = "0.3.34"
+getrandom = "0.4.4"
+libc = "0.2.192"
+rustycast-common = { version = "0.2.0", path = "../common" }
+qrcodegen = "1.8.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "net", "process", "io-util", "sync", "time", "signal", "fs"] }
+toml = "1.2.3"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
