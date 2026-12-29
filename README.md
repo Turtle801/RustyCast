@@ -4,6 +4,22 @@ Diffuse l’écran de ton PC ou lance un média depuis Android sur une TV ou un 
 
 <img src="docs/windows.png" width="330" alt="Fenêtre Windows avec le choix de l’écran, de la résolution et de la fréquence">
 
+## Installation rapide avec curl
+
+Sur un **récepteur dédié Debian 13**, vérifie d’abord la compatibilité sans modifier la machine. Il faut Bash et curl. Le script détecte AMD64 ou ARM64 et contrôle le SHA-256 du paquet de la [dernière version](https://github.com/Turtle801/RustyCast/releases/latest). Si le paquet correspondant manque, il s’arrête.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh | bash -s -- --check
+```
+
+Dans un **terminal root**, lance l’installation uniquement sur une machine libre. Elle installe les dépendances et active le démarrage sans interface de bureau. Redémarre ensuite quand tu es prêt. Un service NovaCast actif ou activé bloque l’installation pour protéger l’existant.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Turtle801/RustyCast/main/install.sh | bash -s -- --install
+```
+
+[Lire le script](install.sh) · [Télécharger le client Windows](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast-Setup.exe) · [Télécharger l’APK](https://github.com/Turtle801/RustyCast/releases/latest/download/RustyCast.apk)
+
 ## Que peut-on faire ?
 
 - Partager un écran Windows jusqu’en 1080p à 60 images par seconde.
