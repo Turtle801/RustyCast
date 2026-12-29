@@ -2,7 +2,7 @@
 
 ## Première publication avec les fichiers fournis
 
-Ouvre PowerShell 7 dans le dossier **RustyCast** situé à côté de **Release**. Git et GitHub CLI sont nécessaires. Remplace TON_COMPTE par ton identifiant GitHub.
+Ouvre PowerShell 7 dans le dossier **RustyCast** situé à côté de **Release**. Git et GitHub CLI sont nécessaires. Remplace TON-COMPTE par ton identifiant GitHub.
 
 Si tu pars du ZIP, initialise d’abord Git dans le dossier des sources uniquement. Ignore cette étape si tu utilises le dépôt local déjà initialisé.
 
@@ -16,7 +16,7 @@ git commit -m "RustyCast 0.7.0"
 Vérifie les empreintes, la branche et l’état du dépôt sans contacter GitHub.
 
 ```powershell
-.\scripts\github.ps1 -Repo TON_COMPTE/RustyCast -ReleaseDir ..\Release -CheckOnly
+.\scripts\github.ps1 -Repo TON-COMPTE/RustyCast -ReleaseDir ..\Release -CheckOnly
 ```
 
 Relis les fichiers et les notes de version. Choisis une licence avant publication si tu souhaites autoriser la redistribution. Aucune licence n’est imposée ici. Ne publie jamais de clé, de configuration personnelle ou de pilote VB-CABLE.
@@ -24,7 +24,7 @@ Relis les fichiers et les notes de version. Choisis une licence avant publicatio
 **La commande suivante rend le dépôt public immédiatement.** Seule la release reste en brouillon. Pour un dépôt vide déjà créé, notamment privé, omets `-CreatePublic`. Si nécessaire, connecte GitHub CLI avec `gh auth login`.
 
 ```powershell
-.\scripts\github.ps1 -Repo TON_COMPTE/RustyCast -ReleaseDir ..\Release -CreatePublic
+.\scripts\github.ps1 -Repo TON-COMPTE/RustyCast -ReleaseDir ..\Release -CreatePublic
 ```
 
 Contrôle les résultats dans Actions, puis ouvre Releases et vérifie le brouillon avant de le publier. Le script pousse main et le tag de version. Il ne force aucune réécriture de l’historique.
